@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.MyOrdersPage"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="90" Padding="0,35,0,0">
+            <Button Text="←" 
+                    FontSize="28"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="15,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="My Orders" 
+                   FontSize="22" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+                   
+            <HorizontalStackLayout HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,15,0">
+                <Label Text="🔄" FontSize="24">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRefreshClicked"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Tabs -->
+        <Frame Grid.Row="1" 
+               Padding="8" 
+               Margin="20,15,20,10"
+               CornerRadius="25"
+               HasShadow="True"
+               BackgroundColor="White"
+               BorderColor="#E0E0E0">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button x:Name="ActiveTabButton"
+                        Grid.Column="0"
+                        Text="Active" 
+                        BackgroundColor="#006837"
+                        TextColor="White"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="40"
+                        Clicked="OnActiveTabClicked"/>
+                <Button x:Name="CompletedTabButton"
+                        Grid.Column="1"
+                        Text="Completed" 
+                        BackgroundColor="Transparent"
+                        TextColor="#666666"
+                        FontSize="14"
+                        CornerRadius="20"
+                        HeightRequest="40"
+                        Clicked="OnCompletedTabClicked"/>
+                <Button x:Name="CancelledTabButton"
+                        Grid.Column="2"
+                        Text="Cancelled" 
+                        BackgroundColor="Transparent"
+                        TextColor="#666666"
+                        FontSize="14"
+                        CornerRadius="20"
+                        HeightRequest="40"
+                        Clicked="OnCancelledTabClicked"/>
+            </Grid>
+        </Frame>
+
+        <!-- Orders List -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="20,0,20,20" Spacing="10">
+                <!-- Empty State -->
+                <Frame x:Name="EmptyStateView"
+                       Padding="40"
+                       CornerRadius="20"
+                       BackgroundColor="White"
+                       HasShadow="True"
+                       IsVisible="False">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="🛍️" FontSize="60" HorizontalOptions="Center"/>
+                        <Label Text="No orders yet" 
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#333333"/>
+                        <Label x:Name="EmptyStateMessage"
+                               Text="Start ordering delicious food!" 
+                               FontSize="14"
+                               TextColor="#666666"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Orders Collection -->
+                <CollectionView x:Name="OrdersCollectionView" 
+                                SelectionMode="None"
+                                IsGrouped="True">
+                    <!-- Group Header Template -->
+                    <CollectionView.GroupHeaderTemplate>
+                        <DataTemplate>
+                            <Frame Padding="12,8"
+                                   Margin="0,15,0,5"
+                                   CornerRadius="10"
+                                   BackgroundColor="#FDB91A"
+                                   HasShadow="False">
+                                <Label Text="{Binding DateLabel}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="White"/>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.GroupHeaderTemplate>
+                    
+                    <!-- Item Template -->
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,8" 
+                                   Padding="15" 
+                                   CornerRadius="20"
+                                   HasShadow="True"
+                                   BackgroundColor="White"
+                                   BorderColor="#E0E0E0">
+                                <Grid ColumnDefinitions="100,*" 
+                                      RowDefinitions="Auto,Auto,Auto,Auto"
+                                      ColumnSpacing="15"
+                                      RowSpacing="8">
+                                    
+                                    <!-- Order Image -->
+                                    <Frame Grid.Row="0" 
+                                           Grid.RowSpan="4" 
+                                           Grid.Column="0" 
+                                           Padding="0" 
+                                           CornerRadius="15"
+                                           HeightRequest="100"
+                                           WidthRequest="100"
+                                           HasShadow="False"
+                                           BorderColor="#E0E0E0">
+                                        <Image Source="{Binding ImagePath}" 
+                                               Aspect="AspectFill"/>
+                                    </Frame>
+
+                                    <!-- Order Details -->
+                                    <VerticalStackLayout Grid.Row="0" 
+                                                        Grid.Column="1" 
+                                                        Spacing="4">
+                                        <Label Text="{Binding MenuItemName}" 
+                                               FontAttributes="Bold" 
+                                               FontSize="16"
+                                               TextColor="#333333"
+                                               LineBreakMode="TailTruncation"/>
+                                        <Label Text="{Binding StoreName, StringFormat='From: {0}'}" 
+                                               FontSize="13" 
+                                               TextColor="#666666"
+                                               IsVisible="{Binding HasStoreName}"/>
+                                        <Label Text="{Binding OrderDate, StringFormat='{0:MMM dd, hh:mm tt}'}" 
+                                               FontSize="12" 
+                                               TextColor="#999999"/>
+                                    </VerticalStackLayout>
+
+                                    <!-- Price and Quantity -->
+                                    <Grid Grid.Row="1" 
+                                          Grid.Column="1"
+                                          ColumnDefinitions="Auto,*,Auto">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding TotalAmount, StringFormat='PHP {0:F0}'}" 
+                                               FontAttributes="Bold" 
+                                               FontSize="15"
+                                               TextColor="#006837"
+                                               VerticalOptions="Center"/>
+                                        <Label Grid.Column="2"
+                                               Text="{Binding Quantity, StringFormat='x{0}'}" 
+                                               FontSize="13" 
+                                               TextColor="#666666"
+                                               FontAttributes="Bold"
+                                               VerticalOptions="Center"/>
+                                    </Grid>
+
+                                    <!-- Status Badge -->
+                                    <Frame Grid.Row="2" 
+                                           Grid.Column="1"
+                                           Padding="10,5"
+                                           CornerRadius="10"
+                                           BackgroundColor="{Binding StatusColor}"
+                                           HasShadow="False"
+                                           HorizontalOptions="Start">
+                                        <Label Text="{Binding StatusText}" 
+                                               FontSize="12"
+                                               TextColor="White"
+                                               FontAttributes="Bold"/>
+                                    </Frame>
+
+                                    <!-- Action Buttons -->
+                                    <Grid Grid.Row="3" 
+                                          Grid.Column="1"
+                                          ColumnDefinitions="*,*"
+                                          ColumnSpacing="8">
+                                        <!-- View Receipt for Completed -->
+                                        <Button Grid.Column="0"
+                                                Text="📄 Receipt" 
+                                                BackgroundColor="#FDB91A"
+                                                TextColor="White"
+                                                FontSize="12"
+                                                FontAttributes="Bold"
+                                                CornerRadius="12"
+                                                HeightRequest="36"
+                                                IsVisible="{Binding IsCompleted}"
+                                                Clicked="OnViewReceiptClicked"
+                                                CommandParameter="{Binding}"/>
+                                        <!-- Order Again for Completed -->
+                                        <Button Grid.Column="1"
+                                                Text="🔄 Order Again" 
+                                                BackgroundColor="#006837"
+                                                TextColor="White"
+                                                FontSize="12"
+                                                FontAttributes="Bold"
+                                                CornerRadius="12"
+                                                HeightRequest="36"
+                                                IsVisible="{Binding IsCompleted}"
+                                                Clicked="OnOrderAgainClicked"
+                                                CommandParameter="{Binding}"/>
+                                        <!-- Track Order for Active -->
+                                        <Button Grid.Column="0"
+                                                Grid.ColumnSpan="2"
+                                                Text="📍 Track Order" 
+                                                BackgroundColor="#2196F3"
+                                                TextColor="White"
+                                                FontSize="12"
+                                                FontAttributes="Bold"
+                                                CornerRadius="12"
+                                                HeightRequest="36"
+                                                IsVisible="{Binding IsActive}"
+                                                Clicked="OnTrackOrderClicked"
+                                                CommandParameter="{Binding}"/>
+                                    </Grid>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navigation (Customer) -->
+        <Grid Grid.Row="3" BackgroundColor="#006837" HeightRequest="70" ColumnDefinitions="*,*,*,*" Padding="8,10,8,10">
+            <Grid Grid.Column="0">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="🏠" FontSize="24"/>
+                    <Label Text="Home" FontSize="11" TextColor="#90EE90" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+                <BoxView BackgroundColor="Transparent">
+                    <BoxView.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeClicked"/>
+                    </BoxView.GestureRecognizers>
+                </BoxView>
+            </Grid>
+            <Grid Grid.Column="1">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="🍽️" FontSize="24"/>
+                    <Label Text="Food" FontSize="11" TextColor="#90EE90" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+                <BoxView BackgroundColor="Transparent"/>
+            </Grid>
+            <Grid Grid.Column="2">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="❤️" FontSize="24"/>
+                    <Label Text="Favorites" FontSize="11" TextColor="#90EE90" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+                <BoxView BackgroundColor="Transparent"/>
+            </Grid>
+            <Grid Grid.Column="3">
+                <VerticalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="📋" FontSize="24"/>
+                    <Label Text="Orders" FontSize="11" TextColor="White" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+                <BoxView BackgroundColor="Transparent"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

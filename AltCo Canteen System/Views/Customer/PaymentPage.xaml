@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 x:Class="AltCo_Canteen_System.Views.Customer.PaymentPage"
+                 BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                        FontSize="24"
+                        BackgroundColor="Transparent"
+                        TextColor="#006837"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Margin="10,0,0,0"
+                        Clicked="OnBackClicked"/>
+
+            <Label Text="Payment" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Payment Methods -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Cash Section Header -->
+                <Frame BackgroundColor="#FECACA" 
+                           Padding="10,5"
+                           CornerRadius="20"
+                           HasShadow="False"
+                           HorizontalOptions="Start">
+                    <Label Text="Cash" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#991B1B"/>
+                </Frame>
+
+                <!-- Cash Option -->
+                <Frame Padding="20" 
+                           CornerRadius="15"
+                           BorderColor="#E0E0E0"
+                           HasShadow="True">
+                    <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="15">
+                        <Frame Grid.Column="0"
+                                   Padding="8"
+                                   CornerRadius="10"
+                                   BackgroundColor="#F5F5F5"
+                                   BorderColor="Transparent"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60">
+                            <Image Source="cash_icon.svg" 
+                                       Aspect="AspectFit"/>
+                        </Frame>
+                        <Label Grid.Column="1" 
+                                   Text="Cash" 
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                        <Button Grid.Column="2" 
+                                    Text="Select" 
+                                    BackgroundColor="#006837"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    CornerRadius="20"
+                                    HeightRequest="40"
+                                    WidthRequest="100"
+                                    Clicked="OnPaymentMethodSelected"
+                                    CommandParameter="Cash"/>
+                    </Grid>
+                </Frame>
+
+                <!-- E-Wallet Section Header -->
+                <Frame BackgroundColor="#FECACA" 
+                           Padding="10,5"
+                           CornerRadius="20"
+                           HasShadow="False"
+                           HorizontalOptions="Start"
+                           Margin="0,20,0,0">
+                    <Label Text="E-Wallet" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#991B1B"/>
+                </Frame>
+
+                <!-- GCash Option -->
+                <Frame Padding="20" 
+                           CornerRadius="15"
+                           BorderColor="#E0E0E0"
+                           HasShadow="True">
+                    <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="15">
+                        <Frame Grid.Column="0"
+                                   Padding="8"
+                                   CornerRadius="12"
+                                   BackgroundColor="#F5F5F5"
+                                   BorderColor="Transparent"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60">
+                            <Image Source="gcash_icon.svg" 
+                                       Aspect="AspectFit"/>
+                        </Frame>
+                        <Label Grid.Column="1" 
+                                   Text="GCash" 
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                        <Button Grid.Column="2" 
+                                    Text="Select" 
+                                    BackgroundColor="#006837"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    CornerRadius="20"
+                                    HeightRequest="40"
+                                    WidthRequest="100"
+                                    Clicked="OnPaymentMethodSelected"
+                                    CommandParameter="GCash"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Maya Option -->
+                <Frame Padding="20" 
+                           CornerRadius="15"
+                           BorderColor="#E0E0E0"
+                           HasShadow="True">
+                    <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="15">
+                        <Frame Grid.Column="0"
+                                   Padding="8"
+                                   CornerRadius="12"
+                                   BackgroundColor="#F5F5F5"
+                                   BorderColor="Transparent"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60">
+                            <Image Source="maya_icon.svg" 
+                                       Aspect="AspectFit"/>
+                        </Frame>
+                        <Label Grid.Column="1" 
+                                   Text="Maya" 
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                        <Button Grid.Column="2" 
+                                    Text="Select" 
+                                    BackgroundColor="#006837"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    CornerRadius="20"
+                                    HeightRequest="40"
+                                    WidthRequest="100"
+                                    Clicked="OnPaymentMethodSelected"
+                                    CommandParameter="Maya"/>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navigation -->
+        <Grid Grid.Row="2" BackgroundColor="#006837" HeightRequest="70" ColumnDefinitions="*,*,*,*" Padding="0,8">
+            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                <Image Source="home_icon.svg" 
+                           HeightRequest="28" 
+                           WidthRequest="28"
+                           Opacity="0.7"
+                           HorizontalOptions="Center"/>
+                <Label Text="Home" 
+                           FontSize="11" 
+                           TextColor="White"
+                           Opacity="0.7"
+                           HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                <Image Source="food_icon.svg" 
+                           HeightRequest="28" 
+                           WidthRequest="28"
+                           Opacity="0.7"
+                           HorizontalOptions="Center"/>
+                <Label Text="Food" 
+                           FontSize="11" 
+                           TextColor="White"
+                           Opacity="0.7"
+                           HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout Grid.Column="2" Spacing="4">
+                <Image Source="favorite_icon.svg" 
+                           HeightRequest="28" 
+                           WidthRequest="28"
+                           Opacity="0.7"
+                           HorizontalOptions="Center"/>
+                <Label Text="Favorites" 
+                           FontSize="11" 
+                           TextColor="White"
+                           Opacity="0.7"
+                           HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout Grid.Column="3" Spacing="4">
+                <Image Source="receipt_icon.svg" 
+                           HeightRequest="28" 
+                           WidthRequest="28"
+                           HorizontalOptions="Center"/>
+                <Label Text="Orders" 
+                           FontSize="11" 
+                           TextColor="White"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

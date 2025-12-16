@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Admin.ConcessionListPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    TextColor="#006837"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Lists of Concession" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Column Headers -->
+        <Grid Grid.Row="1" 
+              BackgroundColor="#006837" 
+              ColumnDefinitions="1.8*,1.5*,1.3*,0.8*"
+              Padding="15,12">
+            <Label Grid.Column="0" 
+                   Text="Name" 
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#FDB91A"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   Margin="5,0,0,0"/>
+            <Label Grid.Column="1" 
+                   Text="Store" 
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#FDB91A"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   Margin="5,0,0,0"/>
+            <Label Grid.Column="2" 
+                   Text="Status" 
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#FDB91A"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   Margin="5,0,0,0"/>
+            <Label Grid.Column="3" 
+                   Text="Actions" 
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#FDB91A"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Concession List -->
+        <ScrollView Grid.Row="2">
+            <CollectionView x:Name="ConcessionCollectionView"
+                          SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="1.8*,1.5*,1.3*,0.8*"
+                              Padding="15,12"
+                              RowSpacing="0"
+                              ColumnSpacing="8">
+                            
+                            <!-- Name Column with Edit Icon -->
+                            <HorizontalStackLayout Grid.Column="0" 
+                                                  HorizontalOptions="Start"
+                                                  VerticalOptions="Center"
+                                                  Spacing="8"
+                                                  Margin="5,0,0,0">
+                                <Label Text="{Binding ConcessionName}" 
+                                       FontSize="14"
+                                       TextColor="#333333"
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center"
+                                       LineBreakMode="TailTruncation"
+                                       MaximumWidthRequest="80"/>
+                                
+                                <!-- Enhanced Edit Icon -->
+                                <Border BackgroundColor="#E8F5E9"
+                                       StrokeShape="RoundRectangle 8"
+                                       Stroke="#81C784"
+                                       StrokeThickness="1"
+                                       Padding="6"
+                                       HeightRequest="32"
+                                       WidthRequest="32">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnEditNameTapped" 
+                                                             CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+                                    <Label Text="✏️" 
+                                           FontSize="14"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Border>
+                            </HorizontalStackLayout>
+                            
+                            <!-- Store Column -->
+                            <Label Grid.Column="1" 
+                                   Text="{Binding StoreName}" 
+                                   FontSize="14"
+                                   TextColor="#666666"
+                                   HorizontalOptions="Start"
+                                   VerticalOptions="Center"
+                                   LineBreakMode="TailTruncation"
+                                   MaximumWidthRequest="90"
+                                   Margin="5,0,0,0"/>
+                            
+                            <!-- Status Column -->
+                            <Border Grid.Column="2"
+                                   BackgroundColor="{Binding StatusColor}"
+                                   StrokeShape="RoundRectangle 20"
+                                   Stroke="Transparent"
+                                   Padding="16,8"
+                                   HorizontalOptions="Start"
+                                   VerticalOptions="Center"
+                                   MinimumWidthRequest="85"
+                                   HeightRequest="36"
+                                   Margin="5,0,0,0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnStatusTapped" 
+                                                         CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding StatusText}" 
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center"
+                                       LineBreakMode="NoWrap"/>
+                            </Border>
+
+                            <!-- Delete Button -->
+                            <Border Grid.Column="3"
+                                   BackgroundColor="#FFEBEE"
+                                   StrokeShape="RoundRectangle 8"
+                                   Stroke="#EF9A9A"
+                                   StrokeThickness="1"
+                                   Padding="7"
+                                   HeightRequest="36"
+                                   WidthRequest="36"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnDeleteTapped" 
+                                                         CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="🗑️" 
+                                       FontSize="16"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+    </Grid>
+</ContentPage>

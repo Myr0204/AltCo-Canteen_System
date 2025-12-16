@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.LoginPage"
+             BackgroundColor="#FFF8DC">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Label Text="Log In" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Login Form -->
+        <VerticalStackLayout Grid.Row="1" 
+                            Padding="30" 
+                            Spacing="15"
+                            VerticalOptions="Center">
+
+            <Label Text="Welcome to AltCo!" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Welcome to " TextColor="Black"/>
+                        <Span Text="Alt" TextColor="#FDB91A"/>
+                        <Span Text="Co" TextColor="Black"/>
+                        <Span Text="!" TextColor="Black"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <Label Text="Username" FontAttributes="Bold"/>
+            <Entry x:Name="UsernameEntry" 
+                   Placeholder="ex.username"
+                   BackgroundColor="White"/>
+
+            <Label Text="Password" FontAttributes="Bold"/>
+            <Grid>
+                <Entry x:Name="PasswordEntry" 
+                       Placeholder="***********"
+                       IsPassword="True"
+                       BackgroundColor="White"/>
+                <Image Source="eye_icon.png" 
+                       HeightRequest="20"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"
+                       Margin="0,0,10,0">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTogglePasswordVisibility"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Grid>
+
+            <Label Text="Forgot Password" 
+                   TextColor="#006837"
+                   FontAttributes="Bold"
+                   HorizontalOptions="End"
+                   Margin="0,5,0,0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnForgotPasswordClicked"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Text="No account yet? Sign up here" 
+                   TextColor="Gray"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSignUpClicked"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Button Text="Log In" 
+                    BackgroundColor="#006837"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Margin="0,20,0,0"
+                    Clicked="OnLoginButtonClicked"/>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

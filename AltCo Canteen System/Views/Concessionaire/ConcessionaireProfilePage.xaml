@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Concessionaire.ConcessionaireProfilePage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    TextColor="#006837"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0"
+                    Clicked="OnBackClicked"/>
+            <Label Text="Store Profile" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="30" Spacing="20">
+
+                <Label Text="Store Image" 
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,0"/>
+
+                <!-- Store Image Preview -->
+                <Frame Padding="0" 
+                       CornerRadius="15" 
+                       HeightRequest="200" 
+                       WidthRequest="200"
+                       HorizontalOptions="Center"
+                       BackgroundColor="#F5F5F5"
+                       HasShadow="True">
+                    <Grid>
+                        <Image x:Name="StoreImage" 
+                               Source="store_placeholder.png" 
+                               Aspect="AspectFill"/>
+                        <Button Text="Upload Image" 
+                                BackgroundColor="#006837"
+                                TextColor="White"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                CornerRadius="10"
+                                HeightRequest="40"
+                                WidthRequest="150"
+                                VerticalOptions="End"
+                                HorizontalOptions="Center"
+                                Margin="0,0,0,15"
+                                Clicked="OnUploadStoreImageClicked"/>
+                    </Grid>
+                </Frame>
+
+                <Label Text="This image will appear on the customer's homepage" 
+                       FontSize="12"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+                <!-- Store Information -->
+                <Label Text="Store Name" FontAttributes="Bold"/>
+                <Label x:Name="StoreNameLabel" 
+                       Text="Store Name"
+                       FontSize="18"
+                       Padding="10"
+                       BackgroundColor="#F5F5F5"/>
+
+                <Label Text="Categories" FontAttributes="Bold"/>
+                <Entry x:Name="CategoriesEntry" 
+                       Placeholder="e.g., Rice Meals, Snacks, Beverages"
+                       BackgroundColor="#F5F5F5"/>
+
+                <Label Text="Description" FontAttributes="Bold"/>
+                <Editor x:Name="DescriptionEditor" 
+                        Placeholder="Enter store description"
+                        HeightRequest="100"
+                        BackgroundColor="#F5F5F5"/>
+
+                <Button Text="Save Changes" 
+                        BackgroundColor="#006837"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        Margin="0,20,0,0"
+                        Clicked="OnSaveClicked"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

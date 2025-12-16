@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.SplashPage"
+             BackgroundColor="#006837"
+             NavigationPage.HasNavigationBar="False">
+    <Grid>
+        <!-- Main Content - Logo Centered -->
+        <VerticalStackLayout VerticalOptions="Center" 
+                            HorizontalOptions="Center"
+                            Spacing="20">
+
+            <!-- Welcome Text -->
+            <Label HorizontalOptions="Center" Margin="0,0,0,20">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Welcome to" 
+                              FontSize="28" 
+                              FontAttributes="Bold"
+                              TextColor="White"/>
+                        <Span Text="&#x0a;"/>
+                        <Span Text="Alt" 
+                              FontSize="40" 
+                              FontAttributes="Bold"
+                              TextColor="#FDB91A"/>
+                        <Span Text="Co" 
+                              FontSize="40" 
+                              FontAttributes="Bold"
+                              TextColor="White"/>
+                        <Span Text="!" 
+                              FontSize="40" 
+                              FontAttributes="Bold"
+                              TextColor="White"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <!-- Logo Image -->
+            <Image Source="altco_logo.png" 
+                   HeightRequest="300" 
+                   WidthRequest="400"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+            <!-- Tagline -->
+            <Label Text="Food &amp; Beverage"
+                   FontSize="18"
+                   TextColor="#FFF8DC"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,0"/>
+        </VerticalStackLayout>
+
+        <!-- Loading Indicator at Bottom -->
+        <ActivityIndicator IsRunning="True" 
+                         Color="#FDB91A"
+                         HeightRequest="50"
+                         WidthRequest="50"
+                         VerticalOptions="End"
+                         HorizontalOptions="Center"
+                         Margin="0,0,0,80"/>
+    </Grid>
+</ContentPage>

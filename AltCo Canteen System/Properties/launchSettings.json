@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "AltCo Canteen System - Android": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "environmentVariables": {},
+      "targetFramework": "net9.0-android"
+    },
+    "Windows Machine": {
+      "commandName": "Project",
+      "nativeDebugging": false
+    }
+  }
+}

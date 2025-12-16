@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Shared.BottomNavBar">
+    <Frame BackgroundColor="#006837" Padding="0,8" HasShadow="True">
+        <Grid ColumnDefinitions="*,*,*,*">
+            <!-- Home -->
+            <VerticalStackLayout Grid.Column="0" 
+                                 HorizontalOptions="Center" 
+                                 VerticalOptions="Center"
+                                 Spacing="4">
+                <Image x:Name="HomeIcon"
+                       Source="home_icon.svg"
+                       HeightRequest="28"
+                       WidthRequest="28"
+                       HorizontalOptions="Center"/>
+                <Label x:Name="HomeLabel" 
+                       Text="Home" 
+                       TextColor="White"
+                       FontSize="11"
+                       HorizontalOptions="Center"
+                       Opacity="0.7"/>
+            </VerticalStackLayout>
+            
+            <!-- Food -->
+            <VerticalStackLayout Grid.Column="1" 
+                                 HorizontalOptions="Center" 
+                                 VerticalOptions="Center"
+                                 Spacing="4">
+                <Image x:Name="FoodIcon"
+                       Source="food_icon.svg"
+                       HeightRequest="28"
+                       WidthRequest="28"
+                       HorizontalOptions="Center"/>
+                <Label x:Name="FoodLabel" 
+                       Text="Food" 
+                       TextColor="White"
+                       FontSize="11"
+                       HorizontalOptions="Center"
+                       Opacity="0.7"/>
+            </VerticalStackLayout>
+            
+            <!-- Favorites -->
+            <VerticalStackLayout Grid.Column="2" 
+                                 HorizontalOptions="Center" 
+                                 VerticalOptions="Center"
+                                 Spacing="4">
+                <Image x:Name="FavoritesIcon"
+                       Source="favorite_icon.svg"
+                       HeightRequest="28"
+                       WidthRequest="28"
+                       HorizontalOptions="Center"/>
+                <Label x:Name="FavoritesLabel" 
+                       Text="Favorites" 
+                       TextColor="White"
+                       FontSize="11"
+                       HorizontalOptions="Center"
+                       Opacity="0.7"/>
+            </VerticalStackLayout>
+            
+            <!-- Orders -->
+            <VerticalStackLayout Grid.Column="3" 
+                                 HorizontalOptions="Center" 
+                                 VerticalOptions="Center"
+                                 Spacing="4">
+                <Image x:Name="OrdersIcon"
+                       Source="receipt_icon.svg"
+                       HeightRequest="28"
+                       WidthRequest="28"
+                       HorizontalOptions="Center"/>
+                <Label x:Name="OrdersLabel" 
+                       Text="Orders" 
+                       TextColor="White" 
+                       FontSize="11"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Tappable areas -->
+            <BoxView Grid.Column="0" BackgroundColor="Transparent">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHomeTapped" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            <BoxView Grid.Column="1" BackgroundColor="Transparent">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFoodTapped" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            <BoxView Grid.Column="2" BackgroundColor="Transparent">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFavoritesTapped" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            <BoxView Grid.Column="3" BackgroundColor="Transparent">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOrdersTapped" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+        </Grid>
+    </Frame>
+</ContentView>

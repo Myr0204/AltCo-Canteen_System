@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Concessionaire.EditMenuPage"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="90" Padding="0,35,0,0">
+            <Button Text="←" 
+                    FontSize="28"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="15,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Manage Menu" 
+                   FontSize="22" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Add Button -->
+        <Frame Grid.Row="1" 
+               Padding="15" 
+               Margin="20,15,20,5"
+               CornerRadius="15"
+               HasShadow="True"
+               BackgroundColor="White"
+               BorderColor="#E0E0E0">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Label Text="+" 
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#006837" 
+                       VerticalOptions="Center"/>
+                <Label Text="Add New Menu Item" 
+                       TextColor="#006837" 
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <Frame.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnAddMenuClicked"/>
+            </Frame.GestureRecognizers>
+        </Frame>
+
+        <!-- Menu Items List -->
+        <ScrollView Grid.Row="2">
+            <CollectionView x:Name="MenuItemsCollectionView" 
+                          SelectionMode="None"
+                          Margin="20,10,20,20">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,8" 
+                               Padding="0" 
+                               CornerRadius="20" 
+                               HasShadow="True"
+                               BackgroundColor="White"
+                               BorderColor="#E0E0E0">
+                            <Grid ColumnDefinitions="120,*,Auto" 
+                                  RowDefinitions="Auto"
+                                  Padding="12">
+
+                                <!-- Image -->
+                                <Frame Grid.Column="0" 
+                                       Padding="0" 
+                                       CornerRadius="15"
+                                       HeightRequest="110"
+                                       WidthRequest="110"
+                                       HasShadow="False"
+                                       BorderColor="#E0E0E0">
+                                    <Image Source="{Binding ImagePath}" 
+                                           Aspect="AspectFill"/>
+                                </Frame>
+
+                                <!-- Menu Details -->
+                                <VerticalStackLayout Grid.Column="1" 
+                                                    Padding="15,5,10,5" 
+                                                    Spacing="8"
+                                                    VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" 
+                                           FontAttributes="Bold" 
+                                           FontSize="16"
+                                           TextColor="#333333"/>
+
+                                    <Label Text="{Binding Price, StringFormat='PHP {0}'}" 
+                                           FontAttributes="Bold" 
+                                           FontSize="15"
+                                           TextColor="#006837"/>
+
+                                    <Label Text="{Binding QuantityAvailable, StringFormat='{0} pcs available'}" 
+                                           FontSize="12"
+                                           TextColor="#666666"/>
+
+                                    <HorizontalStackLayout Spacing="8">
+                                        <BoxView Color="{Binding IsAvailable, Converter={StaticResource BoolToColorConverter}}"
+                                                 WidthRequest="10"
+                                                 HeightRequest="10"
+                                                 CornerRadius="5"
+                                                 VerticalOptions="Center"/>
+                                        <Label Text="{Binding IsAvailable, Converter={StaticResource BoolToStatusConverter}}" 
+                                               FontSize="12"
+                                               TextColor="{Binding IsAvailable, Converter={StaticResource BoolToColorConverter}}"
+                                               FontAttributes="Bold"
+                                               VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Edit Button -->
+                                <Button Grid.Column="2"
+                                        Text="✏️"
+                                        FontSize="18"
+                                        BackgroundColor="#FDB91A"
+                                        TextColor="White"
+                                        CornerRadius="15"
+                                        HeightRequest="45"
+                                        WidthRequest="45"
+                                        VerticalOptions="Center"
+                                        Margin="0,0,5,0"
+                                        Clicked="OnEditItemClicked"
+                                        CommandParameter="{Binding}"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+    </Grid>
+</ContentPage>

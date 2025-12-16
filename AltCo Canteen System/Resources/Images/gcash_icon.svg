@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- GCash Icon - Modern flat design with blue theme -->
+  <rect x="12" y="12" width="40" height="40" rx="8" fill="#007DFF"/>
+  <circle cx="32" cy="26" r="6" fill="white"/>
+  <path d="M32 32 C32 32, 22 32, 22 38 C22 44, 32 44, 32 44 C32 44, 42 44, 42 38 C42 32, 32 32, 32 32" fill="white"/>
+  <text x="32" y="52" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white" text-anchor="middle">G</text>
+</svg>

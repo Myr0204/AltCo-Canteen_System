@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.SignUpPage"
+             BackgroundColor="#FFF8DC">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    TextColor="#006837"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Sign Up" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Sign Up Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="30" Spacing="12">
+
+                <Label Text="Full name" FontAttributes="Bold" FontSize="14"/>
+                <Entry x:Name="FullNameEntry" 
+                       Placeholder="example@name"
+                       BackgroundColor="White"/>
+
+                <Label Text="Password" FontAttributes="Bold" FontSize="14"/>
+                <Entry x:Name="PasswordEntry" 
+                       Placeholder="***********"
+                       IsPassword="True"
+                       BackgroundColor="White"/>
+
+                <Label Text="Email" FontAttributes="Bold" FontSize="14"/>
+                <Entry x:Name="EmailEntry" 
+                       Placeholder="example@example.com"
+                       Keyboard="Email"
+                       BackgroundColor="White"/>
+
+                <Label Text="Username" FontAttributes="Bold" FontSize="14"/>
+                <Entry x:Name="UsernameEntry" 
+                       Placeholder="ex_username"
+                       BackgroundColor="White"/>
+
+                <Label Text="Date of Birth" FontAttributes="Bold" FontSize="14"/>
+                <DatePicker x:Name="DateOfBirthPicker" 
+                           BackgroundColor="White"
+                           Format="DD | MM | YYYY"/>
+
+                <Label Text="By tapping Continue, you have read, understood, and acknowledged the Privacy Notice." 
+                       FontSize="10"
+                       TextColor="Gray"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,10,0,0"/>
+
+                <Button Text="Sign Up" 
+                        BackgroundColor="#006837"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        Margin="0,15,0,20"
+                        Clicked="OnSignUpClicked"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

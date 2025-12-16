@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.NotificationPage"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="90" Padding="0,35,0,0">
+            <Button Text="←" 
+                    FontSize="28"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="15,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Notifications" 
+                   FontSize="22" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+                   
+            <HorizontalStackLayout HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,15,0" Spacing="10">
+                <Label Text="Mark All Read" 
+                       FontSize="12"
+                       TextColor="White"
+                       TextDecorations="Underline"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMarkAllReadClicked"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Notifications List -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="15" Spacing="10">
+                <!-- Empty State -->
+                <Frame x:Name="EmptyStateView"
+                       Padding="40"
+                       CornerRadius="20"
+                       BackgroundColor="White"
+                       HasShadow="True"
+                       IsVisible="False">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="??" FontSize="60" HorizontalOptions="Center"/>
+                        <Label Text="No notifications" 
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               TextColor="#333333"/>
+                        <Label Text="You're all caught up!" 
+                               FontSize="14"
+                               TextColor="#666666"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <CollectionView x:Name="NotificationsCollectionView" 
+                              SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,5" 
+                                   Padding="15" 
+                                   CornerRadius="15"
+                                   HasShadow="True"
+                                   BackgroundColor="{Binding IsRead, Converter={StaticResource ReadBackgroundConverter}}"
+                                   BorderColor="#E0E0E0">
+                                <Grid ColumnDefinitions="Auto,*,Auto" 
+                                      RowDefinitions="Auto,Auto,Auto"
+                                      ColumnSpacing="12"
+                                      RowSpacing="6">
+                                    
+                                    <!-- Notification Icon -->
+                                    <Frame Grid.Column="0" 
+                                           Grid.RowSpan="3"
+                                           Padding="12" 
+                                           CornerRadius="25"
+                                           HeightRequest="50"
+                                           WidthRequest="50"
+                                           HasShadow="False"
+                                           BackgroundColor="{Binding TypeColor}">
+                                        <Grid>
+                                            <!-- Clock Icon for OrderPreparing -->
+                                            <Path Fill="White"
+                                                  IsVisible="{Binding IsOrderPreparing}"
+                                                  Data="M12,2 C6.5,2 2,6.5 2,12 C2,17.5 6.5,22 12,22 C17.5,22 22,17.5 22,12 C22,6.5 17.5,2 12,2 Z M12,20 C7.6,20 4,16.4 4,12 C4,7.6 7.6,4 12,4 C16.4,4 20,7.6 20,12 C20,16.4 16.4,20 12,20 Z M12.5,7 L11,7 L11,13 L16.2,16.2 L17,14.9 L12.5,12.2 Z"
+                                                  Aspect="Uniform"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"/>
+                                            
+                                            <!-- Bell Icon for OrderReady -->
+                                            <Path Fill="White"
+                                                  IsVisible="{Binding IsOrderReady}"
+                                                  Data="M12,22 C13.1,22 14,21.1 14,20 L10,20 C10,21.1 10.9,22 12,22 Z M18,16 L18,11 C18,7.9 16.4,5.3 13.5,4.7 L13.5,4 C13.5,3.2 12.8,2.5 12,2.5 C11.2,2.5 10.5,3.2 10.5,4 L10.5,4.7 C7.6,5.3 6,7.9 6,11 L6,16 L4,18 L4,19 L20,19 L20,18 L18,16 Z"
+                                                  Aspect="Uniform"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"/>
+                                            
+                                            <!-- Checkmark Icon for OrderCompleted -->
+                                            <Path Fill="White"
+                                                  IsVisible="{Binding IsOrderCompleted}"
+                                                  Data="M9,16.2 L4.8,12 L3.4,13.4 L9,19 L21,7 L19.6,5.6 Z"
+                                                  Aspect="Uniform"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"/>
+                                            
+                                            <!-- Receipt Icon for OrderReceived -->
+                                            <Path Fill="White"
+                                                  IsVisible="{Binding IsOrderReceived}"
+                                                  Data="M18,17 L6,17 L6,19 L18,19 Z M18,13 L6,13 L6,15 L18,15 Z M18,9 L6,9 L6,11 L18,11 Z M3,22 L21,22 L21,2 L3,2 L3,22 Z M5,20 L5,4 L19,4 L19,20 L5,20 Z"
+                                                  Aspect="Uniform"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"/>
+                                            
+                                            <!-- X Icon for OrderCancelled -->
+                                            <Path Fill="White"
+                                                  IsVisible="{Binding IsOrderCancelled}"
+                                                  Data="M19,6.4 L17.6,5 L12,10.6 L6.4,5 L5,6.4 L10.6,12 L5,17.6 L6.4,19 L12,13.4 L17.6,19 L19,17.6 L13.4,12 Z"
+                                                  Aspect="Uniform"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"/>
+                                            
+                                            <!-- Info Icon for General -->
+                                            <Path Fill="White"
+                                                  IsVisible="{Binding IsGeneral}"
+                                                  Data="M12,2 C6.5,2 2,6.5 2,12 C2,17.5 6.5,22 12,22 C17.5,22 22,17.5 22,12 C22,6.5 17.5,2 12,2 Z M13,17 L11,17 L11,11 L13,11 Z M13,9 L11,9 L11,7 L13,7 Z"
+                                                  Aspect="Uniform"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"/>
+                                        </Grid>
+                                    </Frame>
+                                    
+                                    <!-- Notification Details -->
+                                    <Label Grid.Column="1" 
+                                           Grid.Row="0"
+                                           Text="{Binding Title}" 
+                                           FontAttributes="Bold" 
+                                           FontSize="15"
+                                           TextColor="#333333"
+                                           LineBreakMode="WordWrap"/>
+                                    
+                                    <Label Grid.Column="1" 
+                                           Grid.Row="1"
+                                           Text="{Binding Message}" 
+                                           FontSize="13" 
+                                           TextColor="#666666"
+                                           LineBreakMode="WordWrap"/>
+                                    
+                                    <Label Grid.Column="1" 
+                                           Grid.Row="2"
+                                           Text="{Binding TimeAgo}" 
+                                           FontSize="11" 
+                                           TextColor="#999999"/>
+
+                                    <!-- Unread Indicator -->
+                                    <BoxView Grid.Column="2"
+                                             Grid.Row="0"
+                                             Color="#DC3545"
+                                             WidthRequest="10"
+                                             HeightRequest="10"
+                                             CornerRadius="5"
+                                             IsVisible="{Binding IsUnread}"
+                                             VerticalOptions="Center"/>
+                                </Grid>
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnNotificationTapped" CommandParameter="{Binding}"/>
+                                </Frame.GestureRecognizers>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

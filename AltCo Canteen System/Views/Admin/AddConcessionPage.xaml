@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Admin.AddConcessionPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="100">
+            <Button Text="&lt;" 
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    TextColor="#006837"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,40,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Add&#x0a;Concession" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,30,0,0"/>
+        </Grid>
+
+        <!-- Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="30" Spacing="15">
+
+                <Label Text="Welcome to AltCo!" 
+                       FontSize="20" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,20">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Welcome to " TextColor="Black"/>
+                            <Span Text="Alt" TextColor="#FDB91A"/>
+                            <Span Text="Co" TextColor="Black"/>
+                            <Span Text="!" TextColor="Black"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label Text="Concession Name" FontAttributes="Bold"/>
+                <Entry x:Name="ConcessionNameEntry" 
+                       Placeholder="Enter concession name"
+                       BackgroundColor="#FFF8DC"/>
+
+                <Label Text="Temporary Password" FontAttributes="Bold"/>
+                <Entry x:Name="TempPasswordEntry" 
+                       Placeholder="************"
+                       IsPassword="True"
+                       BackgroundColor="#FFF8DC"/>
+
+                <Label Text="Date Created" FontAttributes="Bold"/>
+                <DatePicker x:Name="DateCreatedPicker" 
+                           BackgroundColor="#FFF8DC"
+                           Format="dd/MM/yyyy"/>
+
+                <Label Text="Active/Inactive" FontAttributes="Bold"/>
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="Deactive" TextColor="Gray" VerticalOptions="Center"/>
+                    <Switch x:Name="ActiveSwitch" OnColor="#006837"/>
+                </HorizontalStackLayout>
+
+                <Button Text="SAVE" 
+                        BackgroundColor="#006837"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        Margin="0,20,0,0"
+                        Clicked="OnSaveClicked"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

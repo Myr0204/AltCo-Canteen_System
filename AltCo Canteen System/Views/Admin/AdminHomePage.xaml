@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Admin.AdminHomePage"
+             BackgroundColor="#006837"
+             NavigationPage.HasNavigationBar="False">
+    <Grid RowDefinitions="Auto,*">
+        <!-- Back Button Header with Green Background -->
+        <Grid Grid.Row="0" BackgroundColor="#006837" HeightRequest="60" Padding="15,20,0,10">
+            <Button Text="←" 
+                    FontSize="32"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    WidthRequest="60"
+                    HeightRequest="40"
+                    Padding="0"
+                    Clicked="OnBackClicked"/>
+        </Grid>
+        <VerticalStackLayout Grid.Row="1" 
+                            VerticalOptions="Center" 
+                            Spacing="20" 
+                            Padding="40">
+            <Image Source="altco_logo.png" 
+                   HeightRequest="200" 
+                   WidthRequest="300"
+                   HorizontalOptions="Center"/>
+            <Label Text="Welcome" 
+                   FontSize="32" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+            <Label Text="Admin!" 
+                   FontSize="32" 
+                   FontAttributes="Bold"
+                   TextColor="#FDB91A"
+                   HorizontalOptions="Center"
+                   Margin="0,-20,0,20"/>
+            <Button Text="View Concessions" 
+                    BackgroundColor="#FDB91A"
+                    TextColor="#006837"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Clicked="OnViewConcessionsClicked"/>
+            <Button Text="Create" 
+                    BackgroundColor="#FFF8DC"
+                    TextColor="#006837"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Clicked="OnCreateClicked"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

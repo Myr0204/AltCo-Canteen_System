@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.ItemRemovedPage"
+             BackgroundColor="#FDB91A"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Back Button -->
+        <Button Grid.Row="0"
+                Text="&lt;" 
+                FontSize="24"
+                BackgroundColor="Transparent"
+                TextColor="#006837"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"
+                Margin="10,40,0,0"
+                Clicked="OnBackClicked"/>
+
+        <!-- Content -->
+        <VerticalStackLayout Grid.Row="1"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Center"
+                            Spacing="20"
+                            Padding="40">
+
+            <!-- Success Icon Circle -->
+            <Frame BackgroundColor="Transparent"
+                   BorderColor="#006837"
+                   CornerRadius="80"
+                   HeightRequest="160"
+                   WidthRequest="160"
+                   Padding="20"
+                   HasShadow="False">
+                <Grid>
+                    <!-- Circle Border -->
+                    <Ellipse Fill="Transparent"
+                             Stroke="#006837"
+                             StrokeThickness="6"
+                             HeightRequest="120"
+                             WidthRequest="120"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"/>
+
+                    <!-- Checkmark -->
+                    <Label Text="✓"
+                           FontSize="80"
+                           FontAttributes="Bold"
+                           TextColor="#006837"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Frame>
+
+            <!-- Title -->
+            <Label Text="Item Removed!" 
+                   FontSize="32" 
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+            <!-- Subtitle -->
+            <Label Text="Successfully removed!" 
+                   FontSize="18"
+                   TextColor="Black"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+            <!-- Back to Cart Link -->
+            <Label Text="Back to cart?" 
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#0066CC"
+                   HorizontalOptions="Center"
+                   TextDecorations="Underline">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackToCartClicked"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

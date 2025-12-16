@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+	<!-- Green Background -->
+	<rect width="456" height="456" fill="#006837"/>
+
+	<!-- AltCo Text Logo - Moved EVEN MORE left: 198 → 193 -->
+	<text x="193" y="250" font-size="100" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+		<tspan fill="#FDB91A">Alt</tspan>
+		<tspan fill="white">Co</tspan>
+	</text>
+</svg>

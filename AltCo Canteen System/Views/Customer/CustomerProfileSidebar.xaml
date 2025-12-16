@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.CustomerProfileSidebar"
+             BackgroundColor="#006837">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+
+        <!-- Profile Section -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10" Margin="0,40,0,30">
+            <!-- Profile Picture with Person Icon -->
+            <Frame BackgroundColor="White" 
+                   CornerRadius="50" 
+                   HeightRequest="100" 
+                   WidthRequest="100"
+                   Padding="0"
+                   HasShadow="False"
+                   HorizontalOptions="Center">
+                <Grid>
+                    <Ellipse Fill="White" 
+                             HeightRequest="100" 
+                             WidthRequest="100"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"/>
+                    <!-- Person Icon -->
+                    <Label Text="👤" 
+                           FontSize="50"
+                           TextColor="#CCCCCC"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Frame>
+
+            <!-- User Name -->
+            <Label x:Name="UserNameLabel" 
+                   Text="Lebron James" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+            <!-- Student ID -->
+            <Label x:Name="StudentIdLabel" 
+                   Text="Student ID: 202000005" 
+                   FontSize="14"
+                   TextColor="#E0E0E0"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <!-- Menu Options -->
+        <VerticalStackLayout Grid.Row="1" Spacing="20">
+
+            <!-- Home -->
+            <Grid ColumnDefinitions="Auto,*" 
+                  ColumnSpacing="15"
+                  Padding="10,15">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHomeClicked"/>
+                </Grid.GestureRecognizers>
+
+                <Label Grid.Column="0" 
+                       Text="🏠" 
+                       FontSize="24"/>
+
+                <Label Grid.Column="1" 
+                       Text="Home" 
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- My Orders -->
+            <Grid ColumnDefinitions="Auto,*" 
+                  ColumnSpacing="15"
+                  Padding="10,15">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMyOrdersClicked"/>
+                </Grid.GestureRecognizers>
+
+                <Label Grid.Column="0" 
+                       Text="📋" 
+                       FontSize="24"/>
+
+                <Label Grid.Column="1" 
+                       Text="My Orders" 
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <!-- Logout Button -->
+        <Grid Grid.Row="2" 
+              ColumnDefinitions="Auto,*" 
+              ColumnSpacing="15"
+              Padding="10,15"
+              Margin="0,0,0,20">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+            </Grid.GestureRecognizers>
+
+            <Label Grid.Column="0" 
+                   Text="🚪" 
+                   FontSize="24"/>
+
+            <Label Grid.Column="1" 
+                   Text="Log Out" 
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center"/>
+        </Grid>
+    </Grid>
+</ContentView>

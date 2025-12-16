@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+	<!-- Green circle background -->
+	<circle cx="228" cy="228" r="150" fill="#006837"/>
+
+	<!-- Mint border ring -->
+	<circle cx="228" cy="228" r="150" fill="none" stroke="#7FD8BE" stroke-width="6"/>
+
+	<!-- AltCo Text Logo - Moved MORE left: 203 → 198 -->
+	<text x="198" y="250" font-size="85" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+		<tspan fill="#FDB91A">Alt</tspan>
+		<tspan fill="white">Co</tspan>
+	</text>
+</svg>

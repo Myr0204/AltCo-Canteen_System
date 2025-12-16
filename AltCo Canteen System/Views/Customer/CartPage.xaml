@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.CartPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    TextColor="#006837"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Cart" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Select All -->
+        <HorizontalStackLayout Grid.Row="1" 
+                              Padding="20,15" 
+                              Spacing="10"
+                              HorizontalOptions="End">
+            <CheckBox x:Name="SelectAllCheckBox" 
+                     Color="#006837"
+                     CheckedChanged="OnSelectAllChanged"/>
+            <Label Text="Select" 
+                   TextColor="#006837"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <!-- Cart Items -->
+        <ScrollView Grid.Row="2">
+            <CollectionView x:Name="CartItemsCollectionView" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="15,5" 
+                               Padding="15" 
+                               CornerRadius="15"
+                               BackgroundColor="White"
+                               BorderColor="#E0E0E0"
+                               HasShadow="True">
+                            <Grid ColumnDefinitions="Auto,100,*" 
+                                  RowDefinitions="Auto,Auto,Auto" 
+                                  ColumnSpacing="10"
+                                  RowSpacing="8">
+
+                                <!-- Checkbox -->
+                                <CheckBox Grid.Row="0" 
+                                         Grid.RowSpan="3" 
+                                         Grid.Column="0" 
+                                         Color="#DC3545"
+                                         VerticalOptions="Center"
+                                         IsChecked="{Binding IsSelected}"
+                                         CheckedChanged="OnItemCheckChanged"/>
+
+                                <!-- Image -->
+                                <Frame Grid.Row="0" 
+                                       Grid.RowSpan="3" 
+                                       Grid.Column="1" 
+                                       Padding="0" 
+                                       CornerRadius="15"
+                                       HeightRequest="100"
+                                       WidthRequest="100">
+                                    <Image Source="{Binding ImagePath}" 
+                                           Aspect="AspectFill"/>
+                                </Frame>
+
+                                <!-- Item Name -->
+                                <Label Grid.Row="0" 
+                                       Grid.Column="2"
+                                       Text="{Binding Name}" 
+                                       FontAttributes="Bold" 
+                                       FontSize="16"
+                                       Margin="0,5,0,0"/>
+
+                                <!-- Date and Price -->
+                                <VerticalStackLayout Grid.Row="1" 
+                                                    Grid.Column="2"
+                                                    Spacing="3">
+                                    <Label Text="8 April, 10:30 AM" 
+                                           FontSize="12" 
+                                           TextColor="Gray"/>
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label FontSize="16" 
+                                               FontAttributes="Bold"
+                                               TextColor="#006837"
+                                               VerticalOptions="Center">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="PHP"/>
+                                                    <Span Text="{Binding Price, StringFormat='{0:F0}'}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        <Label Text="{Binding Quantity, StringFormat='{0} order'}" 
+                                               FontSize="12" 
+                                               TextColor="Gray"
+                                               VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <!-- Action Buttons -->
+        <HorizontalStackLayout Grid.Row="3" 
+                              Padding="20,15"
+                              Spacing="15"
+                              HorizontalOptions="Center">
+            <Button Text="Checkout" 
+                    BackgroundColor="#006837"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="20"
+                    HeightRequest="50"
+                    WidthRequest="140"
+                    Clicked="OnCheckoutSelectedClicked"/>
+            <Button Text="Remove Item" 
+                    BackgroundColor="#DC3545"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="20"
+                    HeightRequest="50"
+                    WidthRequest="140"
+                    Clicked="OnRemoveSelectedClicked"/>
+        </HorizontalStackLayout>
+
+        <!-- Bottom Navigation -->
+        <Grid Grid.Row="4" BackgroundColor="#006837" HeightRequest="60" ColumnDefinitions="*,*,*,*">
+            <VerticalStackLayout Grid.Column="0" 
+                                Spacing="2" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center">
+                <Image Source="home_icon_white.png" HeightRequest="25">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeClicked"/>
+                    </Image.GestureRecognizers>
+                </Image>
+                <Label Text="Home" FontSize="10" TextColor="#90EE90"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" 
+                                Spacing="2" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center">
+                <Image Source="food_icon_white.png" HeightRequest="25"/>
+                <Label Text="Food" FontSize="10" TextColor="#90EE90"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="2" 
+                                Spacing="2" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center">
+                <Image Source="favorite_icon_white.png" HeightRequest="25"/>
+                <Label Text="Favorites" FontSize="10" TextColor="#90EE90"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="3" 
+                                Spacing="2" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center">
+                <Image Source="receipt_icon_white.png" HeightRequest="25"/>
+                <Label Text="Orders" FontSize="10" TextColor="#90EE90"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

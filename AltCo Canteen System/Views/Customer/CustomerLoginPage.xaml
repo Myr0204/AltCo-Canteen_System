@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.CustomerLoginPage"
+             BackgroundColor="#006837">
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- Logo Section -->
+        <VerticalStackLayout Grid.Row="0" 
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Center"
+                            Spacing="40">
+            <Image Source="altco_logo.png" 
+                   HeightRequest="250" 
+                   WidthRequest="350"/>
+        </VerticalStackLayout>
+
+        <!-- Buttons Section -->
+        <VerticalStackLayout Grid.Row="1" 
+                            Padding="40,0,40,60" 
+                            Spacing="15">
+            <Button Text="Log In" 
+                    BackgroundColor="#FDB91A"
+                    TextColor="#006837"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Clicked="OnLoginClicked"/>
+
+            <Button Text="Sign Up" 
+                    BackgroundColor="#FFF8DC"
+                    TextColor="#006837"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Clicked="OnSignUpClicked"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

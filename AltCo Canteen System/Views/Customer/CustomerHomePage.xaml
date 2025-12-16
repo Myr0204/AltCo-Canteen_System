@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AltCo_Canteen_System.Views.Customer"
+             x:Class="AltCo_Canteen_System.Views.Customer.CustomerHomePage"
+             BackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <!-- Main Content -->
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+            <!-- Top Bar -->
+            <Grid Grid.Row="0" BackgroundColor="#FDB91A" Padding="15,40,15,15">
+                <HorizontalStackLayout Spacing="15">
+                    <!-- Search Bar -->
+                    <Frame BackgroundColor="White" 
+                           CornerRadius="25" 
+                           Padding="12,8" 
+                           HasShadow="False"
+                           BorderColor="#E0E0E0"
+                           HorizontalOptions="FillAndExpand">
+                        <HorizontalStackLayout Spacing="10">
+                            <Image Source="search_icon.svg"
+                                   HeightRequest="22"
+                                   WidthRequest="22"
+                                   Opacity="0.5"
+                                   VerticalOptions="Center"/>
+                            <Entry x:Name="SearchEntry"
+                                   Placeholder="Search" 
+                                   PlaceholderColor="#999999"
+                                   BackgroundColor="Transparent"
+                                   VerticalOptions="Center"
+                                   WidthRequest="150"
+                                   TextChanged="OnSearchTextChanged"/>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!-- Cart Icon -->
+                    <Grid WidthRequest="40" HeightRequest="45">
+                        <Frame BackgroundColor="Transparent"
+                               BorderColor="Transparent"
+                               Padding="0"
+                               HasShadow="False"
+                               WidthRequest="40"
+                               HeightRequest="45">
+                            <Image Source="cart_icon.svg"
+                                   HeightRequest="35"
+                                   WidthRequest="40"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnCartClicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
+                        <!-- Cart Badge -->
+                        <Frame x:Name="CartBadge"
+                               BackgroundColor="#E63946"
+                               CornerRadius="9"
+                               Padding="0"
+                               HeightRequest="20"
+                               WidthRequest="20"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Margin="0,-2,-2,0"
+                               IsVisible="False">
+                            <Label x:Name="CartBadgeLabel"
+                                   Text="0"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                    </Grid>
+
+                    <!-- Notification Bell -->
+                    <Grid WidthRequest="37" HeightRequest="45">
+                        <Frame BackgroundColor="Transparent"
+                               BorderColor="Transparent"
+                               Padding="0"
+                               HasShadow="False"
+                               WidthRequest="40"
+                               HeightRequest="45">
+                            <Image Source="notification_icon.svg"
+                                   HeightRequest="40"
+                                   WidthRequest="32"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnNotificationClicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
+                        <!-- Notification Badge -->
+                        <Frame x:Name="NotificationBadge"
+                               BackgroundColor="#E63946"
+                               CornerRadius="9"
+                               Padding="0"
+                               HeightRequest="20"
+                               WidthRequest="20"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Margin="0,-2,-2,0"
+                               IsVisible="False">
+                            <Label x:Name="NotificationBadgeLabel"
+                                   Text="0"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                    </Grid>
+
+                    <!-- Profile Icon -->
+                    <Frame BackgroundColor="#D97706" 
+                           CornerRadius="23" 
+                           Padding="10"
+                           WidthRequest="46"
+                           HeightRequest="46"
+                           HasShadow="False"
+                           BorderColor="Transparent">
+                        <Image Source="profile_icon.svg"
+                               HeightRequest="26"
+                               WidthRequest="26"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnProfileClicked"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Frame>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- Greeting Section -->
+            <VerticalStackLayout Grid.Row="1" BackgroundColor="#FDB91A" Padding="20,15,20,20">
+                <Label Text="Good Morning!" 
+                       x:Name="GreetingLabel"
+                       FontSize="26" 
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Start"/>
+                <Label Text="Rise and Shine! It's Breakfast Time" 
+                       x:Name="SubGreetingLabel"
+                       FontSize="14"
+                       TextColor="White"
+                       HorizontalOptions="Start"/>
+            </VerticalStackLayout>
+
+            <!-- Tabbed Content Area -->
+            <Grid Grid.Row="2" x:Name="ContentArea">
+                <!-- Home View (default) -->
+                <ScrollView x:Name="HomeContent" IsVisible="True">
+                    <VerticalStackLayout Spacing="15" Padding="15,10,15,15">
+
+                        <!-- Recommendations Section (No Header) -->
+                        <VerticalStackLayout Spacing="10">
+                            <!-- Recommendations Collection -->
+                            <CollectionView x:Name="RecommendationsCollectionView" 
+                                            SelectionMode="None"
+                                            ItemsLayout="VerticalList">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Frame Margin="0,5" 
+                                               Padding="12" 
+                                               CornerRadius="15" 
+                                               HasShadow="True"
+                                               BackgroundColor="White">
+                                            <Grid ColumnDefinitions="80,*,Auto" 
+                                                  RowDefinitions="Auto,Auto,Auto"
+                                                  ColumnSpacing="12"
+                                                  RowSpacing="5">
+                                                
+                                                <!-- Food Image -->
+                                                <Frame Grid.Column="0" 
+                                                       Grid.RowSpan="3"
+                                                       Padding="0" 
+                                                       CornerRadius="12"
+                                                       HeightRequest="80"
+                                                       WidthRequest="80"
+                                                       HasShadow="False"
+                                                       BorderColor="#E0E0E0">
+                                                    <Image Source="{Binding ImagePath}" 
+                                                           Aspect="AspectFill"/>
+                                                </Frame>
+
+                                                <!-- Food Name -->
+                                                <Label Grid.Column="1" 
+                                                       Grid.Row="0"
+                                                       Text="{Binding Name}" 
+                                                       FontAttributes="Bold" 
+                                                       FontSize="16"
+                                                       TextColor="#333333"
+                                                       LineBreakMode="TailTruncation"/>
+                                                
+                                                <!-- Category -->
+                                                <Label Grid.Column="1" 
+                                                       Grid.Row="1"
+                                                       Text="{Binding Category}" 
+                                                       FontSize="12" 
+                                                       TextColor="#666666"/>
+                                                
+                                                <!-- Price -->
+                                                <Label Grid.Column="1" 
+                                                       Grid.Row="2"
+                                                       FontSize="16"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#006837">
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="PHP "/>
+                                                            <Span Text="{Binding Price, StringFormat='{0:F2}'}"/>
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+
+                                                <!-- Checkout Button -->
+                                                <Button Grid.Column="2" 
+                                                        Grid.RowSpan="3"
+                                                        Text="Checkout" 
+                                                        BackgroundColor="#006837"
+                                                        TextColor="White"
+                                                        FontSize="12"
+                                                        FontAttributes="Bold"
+                                                        CornerRadius="12"
+                                                        HeightRequest="36"
+                                                        WidthRequest="90"
+                                                        VerticalOptions="Center"
+                                                        Clicked="OnCheckoutSingleClicked"
+                                                        CommandParameter="{Binding}"/>
+                                            </Grid>
+                                        </Frame>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+
+                        <!-- Store List Section -->
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Stores" 
+                                   FontSize="22" 
+                                   FontAttributes="Bold"
+                                   TextColor="#006837"
+                                   Margin="0,5,0,0"/>
+
+                            <!-- Stores Collection -->
+                            <CollectionView x:Name="StoresCollectionView" 
+                                            SelectionMode="None"
+                                            ItemsLayout="VerticalList">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Frame Margin="0,5" 
+                                               Padding="0" 
+                                               CornerRadius="15" 
+                                               HasShadow="True"
+                                               BackgroundColor="White">
+                                            <Grid ColumnDefinitions="150,*" RowDefinitions="150">
+                                                <!-- Store Image with sticker overlay -->
+                                                <Grid Grid.Column="0">
+                                                    <Image Source="{Binding StoreImagePath}" Aspect="AspectFill">
+                                                        <Image.Clip>
+                                                            <RoundRectangleGeometry Rect="0,0,150,150" CornerRadius="15,0,0,15"/>
+                                                        </Image.Clip>
+                                                    </Image>
+                                                    <!-- sticker overlay -->
+                                                    <Frame BackgroundColor="#FFFFFF" HeightRequest="34" WidthRequest="34" CornerRadius="17" Padding="4"
+                                                           HorizontalOptions="End" VerticalOptions="Start" Margin="8">
+                                                        <Image Source="sticker_icon.png" HeightRequest="18" WidthRequest="18"/>
+                                                    </Frame>
+                                                </Grid>
+
+                                                <!-- Store Info -->
+                                                <VerticalStackLayout Grid.Column="1" 
+                                                                    Padding="15" 
+                                                                    Spacing="5"
+                                                                    VerticalOptions="Center">
+                                                    <Label Text="{Binding StoreName}" 
+                                                           FontSize="20" 
+                                                           FontAttributes="Bold"
+                                                           TextColor="#006837"/>
+                                                    <Label Text="{Binding Categories}" 
+                                                           FontSize="12" 
+                                                           TextColor="Gray"
+                                                           LineBreakMode="TailTruncation"/>
+
+                                                    <!-- Order Now as tappable frame with icon -->
+                                                    <Frame BackgroundColor="#006837" CornerRadius="15" HeightRequest="35" Padding="18,0" HorizontalOptions="Start" WidthRequest="130">
+                                                        <Frame.GestureRecognizers>
+                                                            <TapGestureRecognizer Tapped="OnOrderNowTapped"/>
+                                                        </Frame.GestureRecognizers>
+                                                        <HorizontalStackLayout Spacing="5" HorizontalOptions="Center" VerticalOptions="Center">
+                                                            <Image Source="cart_small_white.png" HeightRequest="16" WidthRequest="16" VerticalOptions="Center"/>
+                                                            <Label Text="ORDER NOW" FontSize="11" FontAttributes="Bold" TextColor="White" VerticalOptions="Center"/>
+                                                        </HorizontalStackLayout>
+                                                    </Frame>
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </Frame>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- Food View (All Menu Items from All Stores) -->
+                <ScrollView x:Name="FoodContent" IsVisible="False">
+                    <VerticalStackLayout Padding="15" Spacing="15">
+                        
+                        <!-- All Menu Items Header -->
+                        <Label Text="All Menu Items" 
+                               FontSize="22" 
+                               FontAttributes="Bold"
+                               TextColor="#006837"/>
+
+                        <!-- Grouped by Store Collection -->
+                        <CollectionView x:Name="AllStoreMenusCollectionView" 
+                                        SelectionMode="None"
+                                        ItemsLayout="VerticalList">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <VerticalStackLayout Spacing="10" Margin="0,5,0,15">
+                                        
+                                        <!-- Store Header -->
+                                        <Frame Padding="12" 
+                                               CornerRadius="12" 
+                                               BackgroundColor="#006837"
+                                               HasShadow="True"
+                                               Margin="0,5,0,5">
+                                            <HorizontalStackLayout Spacing="10">
+                                                <Frame Padding="0"
+                                                       CornerRadius="8"
+                                                       HeightRequest="40"
+                                                       WidthRequest="40"
+                                                       HasShadow="False">
+                                                    <Image Source="{Binding StoreImagePath}" 
+                                                           Aspect="AspectFill"/>
+                                                </Frame>
+                                                <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                                                    <Label Text="{Binding StoreName}" 
+                                                           FontSize="18" 
+                                                           FontAttributes="Bold"
+                                                           TextColor="White"/>
+                                                    <Label Text="{Binding MenuItemCount, StringFormat='{0} items available'}" 
+                                                           FontSize="11" 
+                                                           TextColor="#FDB91A"/>
+                                                </VerticalStackLayout>
+                                            </HorizontalStackLayout>
+                                        </Frame>
+
+                                        <!-- Menu Items for this Store -->
+                                        <CollectionView ItemsSource="{Binding MenuItems}" 
+                                                        SelectionMode="None"
+                                                        ItemsLayout="VerticalList">
+                                            <CollectionView.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Frame Margin="0,5" 
+                                                           Padding="10" 
+                                                           CornerRadius="12" 
+                                                           HasShadow="True"
+                                                           BackgroundColor="White">
+                                                        <Grid ColumnDefinitions="70,*,Auto" 
+                                                              RowDefinitions="Auto,Auto,Auto"
+                                                              ColumnSpacing="10"
+                                                              RowSpacing="4">
+                                                            
+                                                            <!-- Item Image -->
+                                                            <Frame Grid.Column="0"
+                                                                   Grid.RowSpan="3"
+                                                                   Padding="0" 
+                                                                   CornerRadius="10"
+                                                                   HeightRequest="70"
+                                                                   WidthRequest="70"
+                                                                   HasShadow="False"
+                                                                   BorderColor="#E0E0E0">
+                                                                <Image Source="{Binding ImagePath}" 
+                                                                       Aspect="AspectFill"/>
+                                                            </Frame>
+
+                                                            <!-- Item Name -->
+                                                            <Label Grid.Column="1" 
+                                                                   Grid.Row="0"
+                                                                   Text="{Binding Name}" 
+                                                                   FontAttributes="Bold" 
+                                                                   FontSize="14"
+                                                                   TextColor="#333333"
+                                                                   LineBreakMode="TailTruncation"/>
+                                                            
+                                                            <!-- Category & Availability -->
+                                                            <HorizontalStackLayout Grid.Column="1" 
+                                                                                   Grid.Row="1"
+                                                                                   Spacing="8">
+                                                                <Label Text="{Binding Category}" 
+                                                                       FontSize="11" 
+                                                                       TextColor="#666666"/>
+                                                                <Label Text="•" 
+                                                                       FontSize="11" 
+                                                                       TextColor="#999999"/>
+                                                                <Label Text="{Binding QuantityAvailable, StringFormat='Qty: {0}'}" 
+                                                                       FontSize="11" 
+                                                                       TextColor="#666666"/>
+                                                            </HorizontalStackLayout>
+                                                            
+                                                            <!-- Price -->
+                                                            <Label Grid.Column="1" 
+                                                                   Grid.Row="2"
+                                                                   FontSize="15"
+                                                                   FontAttributes="Bold"
+                                                                   TextColor="#006837">
+                                                                <Label.FormattedText>
+                                                                    <FormattedString>
+                                                                        <Span Text="PHP "/>
+                                                                        <Span Text="{Binding Price, StringFormat='{0:F2}'}"/>
+                                                                    </FormattedString>
+                                                                </Label.FormattedText>
+                                                            </Label>
+
+                                                            <!-- Add to Cart Button -->
+                                                            <Button Grid.Column="2"
+                                                                    Grid.RowSpan="3"
+                                                                    Text="Add"
+                                                                    BackgroundColor="#FDB91A"
+                                                                    TextColor="White"
+                                                                    FontSize="12"
+                                                                    FontAttributes="Bold"
+                                                                    CornerRadius="10"
+                                                                    HeightRequest="35"
+                                                                    WidthRequest="70"
+                                                                    VerticalOptions="Center"
+                                                                    Clicked="OnAddToCartFromAllMenuClicked"
+                                                                    CommandParameter="{Binding}"/>
+                                                        </Grid>
+                                                    </Frame>
+                                                </DataTemplate>
+                                            </CollectionView.ItemTemplate>
+                                        </CollectionView>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- Favorites View -->
+                <ScrollView x:Name="FavoritesContent" IsVisible="False">
+                    <VerticalStackLayout Padding="15" Spacing="15">
+                        <!-- Header -->
+                        <Label Text="Frequently Ordered" 
+                               FontSize="22" 
+                               FontAttributes="Bold"
+                               TextColor="#006837"
+                               Margin="0,0,0,10"/>
+                        
+                        <!-- Empty State -->
+                        <VerticalStackLayout x:Name="FavoritesEmpty" 
+                                             IsVisible="True" 
+                                             VerticalOptions="CenterAndExpand" 
+                                             HorizontalOptions="CenterAndExpand"
+                                             Spacing="10"
+                                             Padding="20">
+                            <Label Text="📦" 
+                                   FontSize="60"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="No Frequent Orders Yet" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center"
+                                   TextColor="#333333"/>
+                            <Label Text="Your favorites will appear here as you place more orders." 
+                                   FontSize="14" 
+                                   TextColor="Gray" 
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,0,0,10"/>
+                        </VerticalStackLayout>
+                        
+                        <!-- Frequently Ordered Items Collection -->
+                        <CollectionView x:Name="FavoritesCollectionView" 
+                                        IsVisible="False" 
+                                        SelectionMode="None"
+                                        ItemsLayout="VerticalList">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame Margin="0,5" 
+                                           Padding="12" 
+                                           CornerRadius="15" 
+                                           HasShadow="True"
+                                           BackgroundColor="White">
+                                        <Grid ColumnDefinitions="80,*,Auto" 
+                                              RowDefinitions="Auto,Auto,Auto"
+                                              ColumnSpacing="12"
+                                              RowSpacing="5">
+                                            
+                                            <!-- Food Image -->
+                                            <Frame Grid.Column="0" 
+                                                   Grid.RowSpan="3"
+                                                   Padding="0" 
+                                                   CornerRadius="12"
+                                                   HeightRequest="80"
+                                                   WidthRequest="80"
+                                                   HasShadow="False"
+                                                   BorderColor="#E0E0E0">
+                                                <Image Source="{Binding ImagePath}" 
+                                                       Aspect="AspectFill"/>
+                                            </Frame>
+
+                                            <!-- Food Name -->
+                                            <Label Grid.Column="1" 
+                                                   Grid.Row="0"
+                                                   Text="{Binding Name}" 
+                                                   FontAttributes="Bold" 
+                                                   FontSize="16"
+                                                   TextColor="#333333"
+                                                   LineBreakMode="TailTruncation"/>
+                                            
+                                            <!-- Store Name & Category -->
+                                            <HorizontalStackLayout Grid.Column="1" 
+                                                                   Grid.Row="1"
+                                                                   Spacing="8">
+                                                <Label Text="{Binding StoreName}" 
+                                                       FontSize="12" 
+                                                       TextColor="#006837"
+                                                       FontAttributes="Bold"/>
+                                                <Label Text="•" 
+                                                       FontSize="12" 
+                                                       TextColor="#999999"/>
+                                                <Label Text="{Binding Category}" 
+                                                       FontSize="12" 
+                                                       TextColor="#666666"/>
+                                            </HorizontalStackLayout>
+                                            
+                                            <!-- Price -->
+                                            <Label Grid.Column="1" 
+                                                   Grid.Row="2"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#006837">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="PHP "/>
+                                                        <Span Text="{Binding Price, StringFormat='{0:F2}'}"/>
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+
+                                            <!-- Add to Cart Button -->
+                                            <Button Grid.Column="2" 
+                                                    Grid.RowSpan="3"
+                                                    Text="Add to Cart" 
+                                                    BackgroundColor="#FDB91A"
+                                                    TextColor="White"
+                                                    FontSize="10"
+                                                    FontAttributes="Bold"
+                                                    CornerRadius="12"
+                                                    HeightRequest="40"
+                                                    WidthRequest="90"
+                                                    VerticalOptions="Center"
+                                                    Clicked="OnAddToCartFromFavoritesClicked"
+                                                    CommandParameter="{Binding}"/>
+                                        </Grid>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </ScrollView>
+
+            </Grid>
+
+            <!-- Bottom Navigation (rounded, icon-only with highlight) -->
+            <Frame Grid.Row="3"
+                   Margin="15,10,15,15"
+                   Padding="8"
+                   CornerRadius="35"
+                   BackgroundColor="#006837"
+                   HasShadow="False"
+                   HeightRequest="65"
+                   HorizontalOptions="FillAndExpand">
+                <Grid ColumnDefinitions="*,*,*,*" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                    
+                    <!-- Home Tab -->
+                    <Grid x:Name="TabHomeFrame" Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Frame x:Name="TabHomeHighlight" 
+                               BackgroundColor="#FDB91A" 
+                               CornerRadius="25" 
+                               Padding="0"
+                               HeightRequest="50"
+                               WidthRequest="50"
+                               HasShadow="False"
+                               IsVisible="True"/>
+                        <Label x:Name="TabHomeIcon" 
+                               Text="🏠" 
+                               FontSize="26"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTabHomeClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                    <!-- Food Tab -->
+                    <Grid x:Name="TabFoodFrame" Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Frame x:Name="TabFoodHighlight" 
+                               BackgroundColor="#FDB91A" 
+                               CornerRadius="25" 
+                               Padding="0"
+                               HeightRequest="50"
+                               WidthRequest="50"
+                               HasShadow="False"
+                               IsVisible="False"/>
+                        <Label x:Name="TabFoodIcon" 
+                               Text="🍽️" 
+                               FontSize="26"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTabFoodClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                    <!-- Favorites Tab -->
+                    <Grid x:Name="TabFavoritesFrame" Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Frame x:Name="TabFavoritesHighlight" 
+                               BackgroundColor="#FDB91A" 
+                               CornerRadius="25" 
+                               Padding="0"
+                               HeightRequest="50"
+                               WidthRequest="50"
+                               HasShadow="False"
+                               IsVisible="False"/>
+                        <Label x:Name="TabFavoritesIcon" 
+                               Text="🤍" 
+                               FontSize="26"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTabFavoritesClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+
+                    <!-- Orders Tab -->
+                    <Grid x:Name="TabOrdersFrame" Grid.Column="3" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Frame x:Name="TabOrdersHighlight" 
+                               BackgroundColor="#FDB91A" 
+                               CornerRadius="25" 
+                               Padding="0"
+                               HeightRequest="50"
+                               WidthRequest="50"
+                               HasShadow="False"
+                               IsVisible="False"/>
+                        <Label x:Name="TabOrdersIcon" 
+                               Text="📋" 
+                               FontSize="26"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTabOrdersClicked"/>
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </Grid>
+            </Frame>
+        </Grid>
+
+        <!-- Profile Sidebar (Initially Hidden) -->
+        <Grid x:Name="SidebarOverlay" 
+              BackgroundColor="Black" 
+              Opacity="0.5" 
+              IsVisible="False">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnOverlayTapped"/>
+            </Grid.GestureRecognizers>
+        </Grid>
+
+        <Frame x:Name="ProfileSidebar"
+               BackgroundColor="#006837"
+               WidthRequest="280"
+               HorizontalOptions="Start"
+               TranslationX="-280"
+               Padding="0">
+            <local:CustomerProfileSidebar x:Name="SidebarContent"/>
+        </Frame>
+    </Grid>
+</ContentPage>
